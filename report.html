@@ -1,0 +1,517 @@
+<title>Bias-Variance 실습 보고서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#FCFCFD; --surface:#FFFFFF; --sunken:#F3F4F7;
+  --ink:#14161B; --ink-2:#3D434F; --muted:#6A7080;
+  --rule:#DFE2E8; --rule-soft:#ECEEF2;
+  --train:#1A5A96; --train-soft:#E7F0F8;
+  --val:#A5182A; --val-soft:#FBEAEC;
+  --flag:#8A6A16; --flag-soft:#FBF3DE;
+  --shadow:0 1px 2px rgba(20,22,27,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#111318; --surface:#171A21; --sunken:#1C2029;
+    --ink:#E9EAEF; --ink-2:#BFC4D0; --muted:#8F96A6;
+    --rule:#2A2F3A; --rule-soft:#222630;
+    --train:#7FB2E0; --train-soft:#16283A;
+    --val:#EE8593; --val-soft:#33161C;
+    --flag:#D7B45C; --flag-soft:#2C2415;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111318; --surface:#171A21; --sunken:#1C2029;
+  --ink:#E9EAEF; --ink-2:#BFC4D0; --muted:#8F96A6;
+  --rule:#2A2F3A; --rule-soft:#222630;
+  --train:#7FB2E0; --train-soft:#16283A;
+  --val:#EE8593; --val-soft:#33161C;
+  --flag:#D7B45C; --flag-soft:#2C2415;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:'IBM Plex Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  font-size:15px; line-height:1.75; font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.sheet{max-width:860px;margin:0 auto;padding:56px 32px 96px}
+p{margin:0 0 1em;max-width:68ch;color:var(--ink-2)}
+strong{font-weight:600;color:var(--ink)}
+h1,h2,h3{font-family:'Gowun Batang',serif;text-wrap:balance;margin:0}
+code,.num,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+.masthead{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:12px}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;font-family:'IBM Plex Mono',monospace;margin-bottom:12px}
+h1{font-size:38px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin-top:10px;max-width:none}
+.meta{display:flex;flex-wrap:wrap;gap:0 28px;padding:12px 0 0;font-size:12.5px;color:var(--muted)}
+.meta b{color:var(--ink-2);font-weight:500}
+
+/* ---------- sections ---------- */
+section{margin-top:46px}
+.shead{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);
+  padding-bottom:8px;margin-bottom:20px}
+.snum{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--val);
+  letter-spacing:.05em;flex:none}
+h2{font-size:23px;font-weight:700;line-height:1.35}
+h3{font-size:16.5px;font-weight:700;margin:30px 0 10px;line-height:1.4}
+.lede{color:var(--ink-2);font-size:15.5px}
+
+/* ---------- param spec ---------- */
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0 8px}
+.spec{background:var(--surface);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.spec > figcaption{padding:9px 14px;border-bottom:1px solid var(--rule);background:var(--sunken);
+  font-size:12px;font-weight:600;letter-spacing:.02em;display:flex;justify-content:space-between;gap:10px}
+.spec.t1 > figcaption{color:var(--val)} .spec.t2 > figcaption{color:var(--train)}
+.spec dl{margin:0;padding:10px 14px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;
+  display:grid;grid-template-columns:1fr auto;gap:1px 10px;font-variant-numeric:tabular-nums}
+.spec dt{color:var(--muted)} .spec dd{margin:0;text-align:right;color:var(--ink);font-weight:500}
+.spec dd.hi{color:var(--val);font-weight:600}
+.spec.t2 dd.hi{color:var(--train)}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:13px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule-soft);white-space:nowrap}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;
+  border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td.n{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+tr.best td{background:var(--train-soft)}
+tr.best td:first-child{box-shadow:inset 3px 0 0 var(--train)}
+td .best-b{color:var(--train);font-weight:600}
+td .bad{color:var(--val);font-weight:600}
+caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--muted);padding-top:10px;line-height:1.6}
+.cg{color:var(--muted);font-size:11.5px}
+
+/* ---------- figures ---------- */
+figure{margin:24px 0}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.lcrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:700px){.lcrow{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:12px 12px 6px}
+.ptitle{font-size:12.5px;font-weight:600;margin-bottom:2px}
+.pmeta{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);margin-bottom:6px;
+  font-variant-numeric:tabular-nums}
+svg.chart{width:100%;height:auto;display:block}
+.grid{stroke:var(--rule-soft);stroke-width:1}
+.axis{stroke:var(--rule);stroke-width:1}
+.mark{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ln.train,.pt.train{stroke:var(--train)} .pt.train{fill:var(--train)}
+.ln.val,.pt.val{stroke:var(--val)} .pt.val{fill:var(--val)}
+.tick{fill:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:9.5px}
+.ty{text-anchor:end} .tx{text-anchor:middle}
+.axlab{fill:var(--muted);font-size:10.5px;text-anchor:middle;font-family:'IBM Plex Sans KR',sans-serif}
+.annot{fill:var(--muted);font-size:10px;font-family:'IBM Plex Sans KR',sans-serif}
+.legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin:2px 0 0;align-items:center}
+.legend i{display:inline-block;width:16px;height:2.5px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.legend .train i{background:var(--train)} .legend .val i{background:var(--val)}
+figcaption{font-size:12px;color:var(--muted);line-height:1.65;margin-top:12px;max-width:70ch}
+
+/* ---------- callouts ---------- */
+.finding{border-left:2px solid var(--val);padding:2px 0 2px 16px;margin:20px 0}
+.finding p{margin:0;color:var(--ink-2)}
+.finding .flab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--val);font-weight:600;display:block;margin-bottom:5px}
+.todo{background:var(--flag-soft);border:1px solid color-mix(in srgb,var(--flag) 35%,transparent);
+  border-radius:3px;padding:14px 16px;margin:18px 0}
+.todo .flab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--flag);font-weight:600;display:block;margin-bottom:6px}
+.todo p{margin:0;color:var(--ink-2);font-size:13.5px}
+.fill{color:var(--muted);border-bottom:1px dashed var(--muted);padding:0 22px}
+
+/* ---------- interpretation list ---------- */
+ol.interp{margin:16px 0;padding:0;list-style:none;counter-reset:iv;display:grid;gap:18px}
+ol.interp > li{counter-increment:iv;padding-left:34px;position:relative;max-width:70ch}
+ol.interp > li::before{content:counter(iv);position:absolute;left:0;top:1px;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--val);
+  border:1px solid var(--rule);border-radius:2px;width:22px;height:22px;
+  display:grid;place-items:center;background:var(--surface)}
+ol.interp h4{margin:0 0 3px;font-size:14.5px;font-weight:600;font-family:'IBM Plex Sans KR',sans-serif}
+ol.interp p{margin:0;font-size:13.8px}
+ul.plain{margin:10px 0;padding-left:18px} ul.plain li{margin-bottom:7px;color:var(--ink-2);max-width:68ch}
+
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);
+  font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 20px}
+
+@media (max-width:640px){
+  .sheet{padding:36px 18px 64px} h1{font-size:29px} h2{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.5}
+  .sheet{max-width:none;padding:0}
+  .noprint{display:none!important}
+  section{margin-top:22px;break-inside:avoid}
+  figure,.spec,.todo,.finding,ol.interp>li{break-inside:avoid}
+  .pagebreak{break-before:page}
+}
+</style>
+
+<div class="sheet">
+
+<header class="masthead">
+  <div class="kicker">머신러닝 및 딥러닝 · 실습 1</div>
+  <h1>Tree Ensemble의 Bias–Variance 균형 탐색</h1>
+  <p class="sub">XGBoost Regressor로 Wine Quality를 예측하며 Perfect Fitting과 Best Fitting을 비교한다.</p>
+  <div class="meta">
+    <span>데이터 <b>UCI Wine Quality (id 186) · 6,497 × 11</b></span>
+    <span>분할 <b>Train 4,157 / Val 1,040 / Test 1,300</b></span>
+    <span>지표 <b>MAE · R²</b></span>
+    <span>작성 <b class="fill">&nbsp;</b></span>
+  </div>
+</header>
+
+<section>
+  <div class="shead"><span class="snum">1</span><h2>개인 실습</h2></div>
+
+  <h3>1.1 실험 설계</h3>
+  <p class="lede">목표 변수 <code>quality</code>는 3–9 사이의 정수 등급으로, 전문가 관능 평가 점수다. 전체를 <span class="mono">64 : 16 : 20</span> 비율로 Train / Validation / Test에 나누고, <strong>모든 하이퍼파라미터 선택은 Validation만 보고 수행한 뒤 Test는 최종 1회만 확인</strong>했다. 평가 지표는 베이스 코드를 따라 MAE와 R²를 함께 기록했는데, 결과적으로 이 두 지표가 서로 다른 결론을 가리켜 본 실습의 핵심 발견이 되었다.</p>
+
+  <h3>1.2 주요 하이퍼파라미터 설정값</h3>
+  <div class="specs">
+    <figure class="spec">
+      <figcaption><span>Baseline</span><span class="cg">제공 코드</span></figcaption>
+      <dl>
+        <dt>n_estimators</dt><dd>100</dd>
+        <dt>max_depth</dt><dd>3</dd>
+        <dt>learning_rate</dt><dd>0.1</dd>
+        <dt>min_child_weight</dt><dd>10</dd>
+        <dt>subsample</dt><dd>1.0</dd>
+        <dt>colsample_bytree</dt><dd>1.0</dd>
+      </dl>
+    </figure>
+    <figure class="spec t1">
+      <figcaption><span>Task 1 · Perfect Fitting</span><span class="cg">복잡도 최대화</span></figcaption>
+      <dl>
+        <dt>n_estimators</dt><dd class="hi">2000</dd>
+        <dt>max_depth</dt><dd class="hi">15</dd>
+        <dt>learning_rate</dt><dd class="hi">0.3</dd>
+        <dt>min_child_weight</dt><dd class="hi">1</dd>
+        <dt>subsample</dt><dd>1.0</dd>
+        <dt>규제항 λ / α / γ</dt><dd class="hi">0</dd>
+      </dl>
+    </figure>
+    <figure class="spec t2">
+      <figcaption><span>Task 2 · Best Fitting</span><span class="cg">Val 기준 최적</span></figcaption>
+      <dl>
+        <dt>n_estimators</dt><dd>3000</dd>
+        <dt>max_depth</dt><dd class="hi">6</dd>
+        <dt>learning_rate</dt><dd class="hi">0.05</dd>
+        <dt>min_child_weight</dt><dd>1</dd>
+        <dt>subsample</dt><dd class="hi">0.8</dd>
+        <dt>colsample_bytree</dt><dd class="hi">0.6</dd>
+        <dt>early_stopping_rounds</dt><dd class="hi">50</dd>
+      </dl>
+    </figure>
+  </div>
+  <p style="font-size:13px;color:var(--muted);max-width:70ch">Task 1은 트리를 깊게(<code>max_depth</code> 15) 하고 리프 최소 샘플 제약을 해제(<code>min_child_weight</code> 1)해 단일 샘플 전용 규칙까지 허용하며, 규제항을 모두 0으로 두어 복잡도 페널티를 없앴다. Task 2는 반대로 깊이를 억제하고 행·열 샘플링으로 트리 간 상관을 낮췄으며, 학습률을 낮춘 대신 라운드를 늘려 Early Stopping이 최적 지점을 찾도록 했다. 탐색 후보 <span class="mono">100</span>개(1차 64 + 2차 36)를 Validation 기준으로 비교해 선정했다.</p>
+
+  <h3>1.3 Train / Validation / Test 성능</h3>
+  <div class="tw">
+    <table>
+      <caption>Best 모델의 <code>best_iteration</code>은 2,999로 상한에 도달했으나, <code>n_estimators</code>를 6,000으로 늘려도 Val MAE는 0.4364 → 0.4357로 변화가 없어 수렴한 것으로 판단했다.</caption>
+      <thead><tr>
+        <th>모델</th><th>Train MAE</th><th>Val MAE</th><th>Test MAE</th><th>gap<br><span class="cg">Val−Train</span></th>
+        <th>Train R²</th><th>Val R²</th><th>Test R²</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Baseline</td><td class="n">0.4888</td><td class="n">0.5433</td><td class="n">0.5310</td><td class="n">0.0545</td><td class="n">0.4788</td><td class="n">0.3855</td><td class="n">0.3721</td></tr>
+        <tr><td>Task 1 · Perfect</td><td class="n"><span class="bad">0.0005</span></td><td class="n">0.5061</td><td class="n">0.5061</td><td class="n"><span class="bad">0.5056</span></td><td class="n"><span class="bad">1.0000</span></td><td class="n">0.2830</td><td class="n"><span class="bad">0.1686</span></td></tr>
+        <tr class="best"><td>Task 2 · Best</td><td class="n">0.0043</td><td class="n"><span class="best-b">0.4364</span></td><td class="n"><span class="best-b">0.4357</span></td><td class="n">0.4322</td><td class="n">0.9999</td><td class="n"><span class="best-b">0.4966</span></td><td class="n"><span class="best-b">0.4588</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Task 1은 목표를 달성했다.</strong> Train R² = 1.0000, MAE 0.0005로 학습 데이터 4,157건을 사실상 완전히 재현한다. <strong>Task 2는 Val·Test 양쪽에서 최고</strong>이며, Val(0.4364)과 Test(0.4357)가 거의 일치해 모델 선택 과정이 Validation에 과적합되지 않았음을 보여준다.</p>
+
+  <h3>1.4 Learning Curve</h3>
+  <figure>
+    <div class="lcrow">
+      <div class="panel">
+        <div class="ptitle">Baseline</div>
+        <div class="pmeta">train 0.4888 · val 0.5433 · gap 0.0545</div>
+        <svg viewBox="0 0 380 250" class="chart" role="img">
+<line class="grid" x1="52.00" y1="208.00" x2="366.00" y2="208.00"/>
+<text class="tick ty" x="44.00" y="211.50">0.00</text>
+<line class="grid" x1="52.00" y1="169.20" x2="366.00" y2="169.20"/>
+<text class="tick ty" x="44.00" y="172.70">0.15</text>
+<line class="grid" x1="52.00" y1="130.40" x2="366.00" y2="130.40"/>
+<text class="tick ty" x="44.00" y="133.90">0.30</text>
+<line class="grid" x1="52.00" y1="91.60" x2="366.00" y2="91.60"/>
+<text class="tick ty" x="44.00" y="95.10">0.45</text>
+<line class="grid" x1="52.00" y1="52.80" x2="366.00" y2="52.80"/>
+<text class="tick ty" x="44.00" y="56.30">0.60</text>
+<line class="grid" x1="52.00" y1="14.00" x2="366.00" y2="14.00"/>
+<text class="tick ty" x="44.00" y="17.50">0.75</text>
+<text class="tick tx" x="52.00" y="224.00">0</text>
+<text class="tick tx" x="131.29" y="224.00">25</text>
+<text class="tick tx" x="210.59" y="224.00">50</text>
+<text class="tick tx" x="289.88" y="224.00">75</text>
+<text class="tick tx" x="369.17" y="224.00">100</text>
+<line class="axis" x1="52.00" y1="208.00" x2="366.00" y2="208.00"/>
+<path class="ln train" d="M52.00,35.44 L55.17,40.45 L58.34,44.29 L61.52,47.13 L64.69,49.51 L67.86,51.52 L71.03,53.12 L74.20,54.84 L77.37,55.81 L80.55,56.68 L83.72,57.74 L86.89,58.70 L90.06,59.51 L93.23,60.26 L96.40,61.05 L99.58,61.86 L102.75,62.67 L105.92,63.24 L109.09,63.93 L112.26,64.38 L115.43,64.93 L118.61,65.58 L121.78,66.15 L124.95,66.72 L128.12,67.26 L131.29,67.65 L134.46,68.17 L137.64,68.49 L140.81,68.95 L143.98,69.26 L147.15,69.74 L150.32,70.11 L156.67,70.69 L163.01,71.25 L166.18,71.49 L172.53,72.15 L178.87,72.65 L182.04,72.81 L188.38,73.21 L194.73,73.62 L197.90,73.74 L204.24,74.27 L210.59,74.74 L216.93,75.02 L220.10,75.15 L226.44,75.69 L232.79,76.07 L235.96,76.39 L242.30,76.84 L248.65,77.12 L251.82,77.17 L258.16,77.41 L264.51,77.67 L267.68,77.79 L274.02,78.15 L280.36,78.42 L283.54,78.55 L289.88,78.70 L296.22,79.19 L299.39,79.26 L305.74,79.63 L312.08,79.74 L315.25,79.82 L321.60,80.01 L327.94,80.36 L331.11,80.56 L337.45,80.67 L343.80,80.98 L346.97,81.05 L353.31,81.21 L359.66,81.37 L366.00,81.58"/>
+<path class="ln val" d="M52.00,29.48 L55.17,34.51 L58.34,38.19 L61.52,40.79 L64.69,43.02 L67.86,44.73 L71.03,45.88 L74.20,47.40 L77.37,48.27 L80.55,49.11 L83.72,50.08 L86.89,50.92 L90.06,51.62 L93.23,52.36 L96.40,53.13 L99.58,53.93 L102.75,54.46 L105.92,55.00 L109.09,55.71 L112.26,55.99 L115.43,56.39 L118.61,57.08 L121.78,57.77 L124.95,58.10 L128.12,58.87 L131.29,59.17 L134.46,59.78 L137.64,59.95 L140.81,60.08 L143.98,60.17 L147.15,60.57 L150.32,60.87 L156.67,61.34 L163.01,61.87 L166.18,62.18 L172.53,62.49 L178.87,62.78 L182.04,62.76 L188.38,62.96 L194.73,63.06 L197.90,63.09 L204.24,63.50 L210.59,63.86 L216.93,64.16 L220.10,64.12 L226.44,64.48 L232.79,64.76 L235.96,64.97 L242.30,65.24 L248.65,65.40 L251.82,65.44 L258.16,65.57 L264.51,65.79 L267.68,65.72 L274.02,65.87 L280.36,65.95 L283.54,66.09 L289.88,66.18 L296.22,66.51 L299.39,66.44 L305.74,66.52 L312.08,66.55 L315.25,66.54 L321.60,66.63 L327.94,66.83 L331.11,66.97 L337.45,67.01 L343.80,67.22 L346.97,67.22 L353.31,67.30 L359.66,67.35 L366.00,67.47"/>
+<text class="axlab" x="209.00" y="244.00">Boosting Round</text>
+<text class="axlab" transform="translate(11,111.00) rotate(-90)" x="0" y="0">MAE</text>
+</svg>
+      </div>
+      <div class="panel">
+        <div class="ptitle">Task 1 · Perfect Fitting</div>
+        <div class="pmeta">train 0.0005 · val 0.5061 · gap 0.5056</div>
+        <svg viewBox="0 0 380 250" class="chart" role="img">
+<line class="grid" x1="52.00" y1="208.00" x2="366.00" y2="208.00"/>
+<text class="tick ty" x="44.00" y="211.50">0.00</text>
+<line class="grid" x1="52.00" y1="169.20" x2="366.00" y2="169.20"/>
+<text class="tick ty" x="44.00" y="172.70">0.15</text>
+<line class="grid" x1="52.00" y1="130.40" x2="366.00" y2="130.40"/>
+<text class="tick ty" x="44.00" y="133.90">0.30</text>
+<line class="grid" x1="52.00" y1="91.60" x2="366.00" y2="91.60"/>
+<text class="tick ty" x="44.00" y="95.10">0.45</text>
+<line class="grid" x1="52.00" y1="52.80" x2="366.00" y2="52.80"/>
+<text class="tick ty" x="44.00" y="56.30">0.60</text>
+<line class="grid" x1="52.00" y1="14.00" x2="366.00" y2="14.00"/>
+<text class="tick ty" x="44.00" y="17.50">0.75</text>
+<text class="tick tx" x="52.00" y="224.00">0</text>
+<text class="tick tx" x="130.54" y="224.00">500</text>
+<text class="tick tx" x="209.08" y="224.00">1000</text>
+<text class="tick tx" x="287.62" y="224.00">1500</text>
+<text class="tick tx" x="366.16" y="224.00">2000</text>
+<line class="axis" x1="52.00" y1="208.00" x2="366.00" y2="208.00"/>
+<path class="ln train" d="M52.00,79.25 L52.16,114.02 L52.31,139.04 L52.47,157.52 L52.63,170.48 L52.79,180.17 L52.94,187.40 L53.10,192.75 L53.26,196.45 L53.41,199.40 L53.57,201.52 L53.73,203.21 L53.88,204.38 L54.04,205.26 L54.20,205.81 L54.36,206.26 L54.51,206.64 L54.67,206.90 L54.83,207.11 L54.98,207.30 L55.14,207.43 L55.30,207.52 L55.46,207.59 L55.61,207.67 L55.77,207.71 L55.93,207.76 L56.08,207.78 L56.24,207.81 L56.40,207.82 L56.56,207.83 L57.18,207.87 L62.52,207.87 L67.86,207.87 L73.21,207.87 L78.55,207.87 L83.89,207.87 L89.23,207.87 L94.57,207.87 L99.75,207.87 L105.09,207.87 L110.43,207.87 L115.77,207.87 L121.11,207.87 L126.46,207.87 L131.80,207.87 L137.14,207.87 L142.32,207.87 L147.66,207.87 L153.00,207.87 L158.34,207.87 L163.68,207.87 L169.02,207.87 L174.36,207.87 L179.70,207.87 L185.05,207.87 L190.23,207.87 L195.57,207.87 L200.91,207.87 L206.25,207.87 L211.59,207.87 L216.93,207.87 L222.27,207.87 L227.61,207.87 L232.80,207.87 L238.14,207.87 L243.48,207.87 L248.82,207.87 L254.16,207.87 L259.50,207.87 L264.84,207.87 L270.18,207.87 L275.52,207.87 L280.71,207.87 L286.05,207.87 L291.39,207.87 L296.73,207.87 L302.07,207.87 L307.41,207.87 L312.75,207.87 L318.09,207.87 L323.27,207.87 L328.62,207.87 L333.96,207.87 L339.30,207.87 L344.64,207.87 L349.98,207.87 L355.32,207.87 L360.66,207.87 L366.00,207.87"/>
+<path class="ln val" d="M52.00,46.41 L52.16,56.62 L52.31,63.22 L52.47,66.99 L52.63,69.24 L52.79,71.58 L52.94,73.14 L53.10,74.19 L53.26,74.72 L53.41,75.26 L53.57,75.68 L53.73,76.00 L53.88,76.22 L54.04,76.43 L54.20,76.52 L54.36,76.62 L54.51,76.74 L54.67,76.81 L54.83,76.88 L54.98,76.95 L55.14,76.99 L55.30,77.01 L55.46,77.02 L55.61,77.04 L55.77,77.06 L55.93,77.07 L56.08,77.07 L56.24,77.07 L56.40,77.08 L56.56,77.08 L57.18,77.09 L62.52,77.09 L67.86,77.09 L73.21,77.09 L78.55,77.09 L83.89,77.09 L89.23,77.09 L94.57,77.09 L99.75,77.09 L105.09,77.09 L110.43,77.09 L115.77,77.09 L121.11,77.09 L126.46,77.09 L131.80,77.09 L137.14,77.09 L142.32,77.09 L147.66,77.09 L153.00,77.09 L158.34,77.09 L163.68,77.09 L169.02,77.09 L174.36,77.09 L179.70,77.09 L185.05,77.09 L190.23,77.09 L195.57,77.09 L200.91,77.09 L206.25,77.09 L211.59,77.09 L216.93,77.09 L222.27,77.09 L227.61,77.09 L232.80,77.09 L238.14,77.09 L243.48,77.09 L248.82,77.09 L254.16,77.09 L259.50,77.09 L264.84,77.09 L270.18,77.09 L275.52,77.09 L280.71,77.09 L286.05,77.09 L291.39,77.09 L296.73,77.09 L302.07,77.09 L307.41,77.09 L312.75,77.09 L318.09,77.09 L323.27,77.09 L328.62,77.09 L333.96,77.09 L339.30,77.09 L344.64,77.09 L349.98,77.09 L355.32,77.09 L360.66,77.09 L366.00,77.09"/>
+<text class="axlab" x="209.00" y="244.00">Boosting Round</text>
+<text class="axlab" transform="translate(11,111.00) rotate(-90)" x="0" y="0">MAE</text>
+</svg>
+      </div>
+      <div class="panel">
+        <div class="ptitle">Task 2 · Best Fitting</div>
+        <div class="pmeta">train 0.0043 · val 0.4364 · gap 0.4322</div>
+        <svg viewBox="0 0 380 250" class="chart" role="img">
+<line class="grid" x1="52.00" y1="208.00" x2="366.00" y2="208.00"/>
+<text class="tick ty" x="44.00" y="211.50">0.00</text>
+<line class="grid" x1="52.00" y1="169.20" x2="366.00" y2="169.20"/>
+<text class="tick ty" x="44.00" y="172.70">0.15</text>
+<line class="grid" x1="52.00" y1="130.40" x2="366.00" y2="130.40"/>
+<text class="tick ty" x="44.00" y="133.90">0.30</text>
+<line class="grid" x1="52.00" y1="91.60" x2="366.00" y2="91.60"/>
+<text class="tick ty" x="44.00" y="95.10">0.45</text>
+<line class="grid" x1="52.00" y1="52.80" x2="366.00" y2="52.80"/>
+<text class="tick ty" x="44.00" y="56.30">0.60</text>
+<line class="grid" x1="52.00" y1="14.00" x2="366.00" y2="14.00"/>
+<text class="tick ty" x="44.00" y="17.50">0.75</text>
+<text class="tick tx" x="52.00" y="224.00">0</text>
+<text class="tick tx" x="156.70" y="224.00">1000</text>
+<text class="tick tx" x="261.40" y="224.00">2000</text>
+<text class="tick tx" x="366.10" y="224.00">3000</text>
+<line class="axis" x1="52.00" y1="208.00" x2="366.00" y2="208.00"/>
+<path class="ln train" d="M52.00,32.24 L52.10,35.81 L52.21,39.23 L52.31,41.78 L52.42,44.25 L52.52,46.90 L52.63,49.63 L52.73,51.76 L52.84,53.34 L52.94,54.63 L53.05,55.99 L53.15,57.18 L53.26,58.46 L53.36,59.61 L53.47,60.75 L53.57,61.75 L53.68,62.79 L53.78,63.74 L53.88,64.95 L53.99,65.90 L54.09,67.08 L54.20,68.45 L54.30,69.39 L54.41,70.45 L54.51,71.22 L54.62,72.47 L54.72,73.23 L54.83,74.39 L54.93,75.08 L55.04,75.89 L57.24,88.88 L62.57,105.74 L67.91,115.61 L73.25,124.18 L78.59,131.78 L83.83,138.88 L89.17,144.97 L94.51,150.54 L99.85,155.28 L105.19,160.00 L110.53,164.31 L115.76,167.94 L121.10,171.23 L126.44,174.23 L131.78,177.14 L137.12,179.67 L142.46,181.75 L147.70,183.95 L153.04,185.93 L158.38,187.72 L163.72,189.36 L169.06,190.82 L174.40,192.25 L179.63,193.53 L184.97,194.73 L190.31,195.70 L195.65,196.60 L200.99,197.41 L206.33,198.24 L211.57,198.97 L216.90,199.62 L222.24,200.25 L227.58,200.83 L232.92,201.38 L238.26,201.86 L243.50,202.31 L248.84,202.71 L254.18,203.11 L259.52,203.45 L264.86,203.78 L270.20,204.09 L275.43,204.36 L280.77,204.61 L286.11,204.86 L291.45,205.09 L296.79,205.28 L302.13,205.47 L307.37,205.64 L312.71,205.81 L318.05,205.94 L323.39,206.09 L328.73,206.22 L334.07,206.33 L339.30,206.45 L344.64,206.55 L349.98,206.64 L355.32,206.73 L360.66,206.82 L366.00,206.90"/>
+<path class="ln val" d="M52.00,25.83 L52.10,29.02 L52.21,32.10 L52.31,34.38 L52.42,36.06 L52.52,38.22 L52.63,40.41 L52.73,42.10 L52.84,43.10 L52.94,44.30 L53.05,45.17 L53.15,45.90 L53.26,46.84 L53.36,47.48 L53.47,48.13 L53.57,48.86 L53.68,49.50 L53.78,50.14 L53.88,51.03 L53.99,51.62 L54.09,52.58 L54.20,53.73 L54.30,54.35 L54.41,55.20 L54.51,55.84 L54.62,56.51 L54.72,57.02 L54.83,57.71 L54.93,58.25 L55.04,58.63 L57.24,65.95 L62.57,73.04 L67.91,75.81 L73.25,77.44 L78.59,79.71 L83.83,81.29 L89.17,82.59 L94.51,83.37 L99.85,84.33 L105.19,85.26 L110.53,86.28 L115.76,86.94 L121.10,87.53 L126.44,88.14 L131.78,88.51 L137.12,89.09 L142.46,89.57 L147.70,90.08 L153.04,90.41 L158.38,90.86 L163.72,91.23 L169.06,91.61 L174.40,91.90 L179.63,92.21 L184.97,92.53 L190.31,92.78 L195.65,92.99 L200.99,93.18 L206.33,93.31 L211.57,93.46 L216.90,93.53 L222.24,93.70 L227.58,93.83 L232.92,93.94 L238.26,94.01 L243.50,94.09 L248.84,94.19 L254.18,94.26 L259.52,94.31 L264.86,94.40 L270.20,94.47 L275.43,94.54 L280.77,94.59 L286.11,94.65 L291.45,94.70 L296.79,94.73 L302.13,94.76 L307.37,94.82 L312.71,94.85 L318.05,94.89 L323.39,94.92 L328.73,94.97 L334.07,95.00 L339.30,95.02 L344.64,95.04 L349.98,95.06 L355.32,95.08 L360.66,95.09 L366.00,95.11"/>
+<text class="axlab" x="209.00" y="244.00">Boosting Round</text>
+<text class="axlab" transform="translate(11,111.00) rotate(-90)" x="0" y="0">MAE</text>
+</svg>
+      </div>
+    </div>
+    <div class="legend"><span class="train"><i></i>Train MAE</span><span class="val"><i></i>Validation MAE</span></div>
+    <figcaption><b>Baseline</b>은 두 곡선이 모두 하강 중인 상태에서 100라운드에 종료되어 학습 여지가 남은 과소적합이다. <b>Perfect</b>는 Train 곡선이 약 20라운드 만에 0으로 수직 낙하하고, 제거할 잔차가 남지 않아 이후 1,980라운드 동안 아무 변화가 없다. <b>Best</b>는 낮은 학습률과 샘플링 덕분에 Train이 완만하게 내려가며, 그동안 Validation도 0.44까지 함께 하강한다.</figcaption>
+  </figure>
+
+  <h3>1.5 모델 복잡도에 따른 Bias–Variance 변화</h3>
+  <figure>
+    <div class="figrow">
+      <div class="panel"><div class="ptitle">복잡도 vs MAE</div><div class="pmeta">U자 전환점이 보이지 않는다</div><svg viewBox="0 0 440 290" class="chart" role="img">
+<line class="grid" x1="52.00" y1="248.00" x2="426.00" y2="248.00"/>
+<text class="tick ty" x="44.00" y="251.50">0.00</text>
+<line class="grid" x1="52.00" y1="210.26" x2="426.00" y2="210.26"/>
+<text class="tick ty" x="44.00" y="213.76">0.10</text>
+<line class="grid" x1="52.00" y1="172.52" x2="426.00" y2="172.52"/>
+<text class="tick ty" x="44.00" y="176.02">0.20</text>
+<line class="grid" x1="52.00" y1="134.77" x2="426.00" y2="134.77"/>
+<text class="tick ty" x="44.00" y="138.27">0.30</text>
+<line class="grid" x1="52.00" y1="97.03" x2="426.00" y2="97.03"/>
+<text class="tick ty" x="44.00" y="100.53">0.40</text>
+<line class="grid" x1="52.00" y1="59.29" x2="426.00" y2="59.29"/>
+<text class="tick ty" x="44.00" y="62.79">0.50</text>
+<line class="grid" x1="52.00" y1="21.55" x2="426.00" y2="21.55"/>
+<text class="tick ty" x="44.00" y="25.05">0.60</text>
+<text class="tick tx" x="52.00" y="264.00">1</text>
+<text class="tick tx" x="78.71" y="264.00">2</text>
+<text class="tick tx" x="105.43" y="264.00">3</text>
+<text class="tick tx" x="132.14" y="264.00">4</text>
+<text class="tick tx" x="185.57" y="264.00">6</text>
+<text class="tick tx" x="239.00" y="264.00">8</text>
+<text class="tick tx" x="292.43" y="264.00">10</text>
+<text class="tick tx" x="345.86" y="264.00">12</text>
+<text class="tick tx" x="426.00" y="264.00">15</text>
+<line class="axis" x1="52.00" y1="248.00" x2="426.00" y2="248.00"/>
+<path class="ln train" d="M52.00,41.03 L78.71,63.56 L105.43,85.60 L132.14,114.18 L158.86,147.25 L185.57,184.73 L239.00,231.09 L292.43,245.52 L345.86,247.69 L426.00,247.76"/>
+<circle class="pt train" cx="52.00" cy="41.03" r="3"/>
+<circle class="pt train" cx="78.71" cy="63.56" r="3"/>
+<circle class="pt train" cx="105.43" cy="85.60" r="3"/>
+<circle class="pt train" cx="132.14" cy="114.18" r="3"/>
+<circle class="pt train" cx="158.86" cy="147.25" r="3"/>
+<circle class="pt train" cx="185.57" cy="184.73" r="3"/>
+<circle class="pt train" cx="239.00" cy="231.09" r="3"/>
+<circle class="pt train" cx="292.43" cy="245.52" r="3"/>
+<circle class="pt train" cx="345.86" cy="247.69" r="3"/>
+<circle class="pt train" cx="426.00" cy="247.76" r="3"/>
+<path class="ln val" d="M52.00,28.23 L78.71,41.83 L105.43,47.12 L132.14,53.17 L158.86,59.11 L185.57,65.97 L239.00,75.75 L292.43,76.77 L345.86,78.15 L426.00,76.37"/>
+<circle class="pt val" cx="52.00" cy="28.23" r="3"/>
+<circle class="pt val" cx="78.71" cy="41.83" r="3"/>
+<circle class="pt val" cx="105.43" cy="47.12" r="3"/>
+<circle class="pt val" cx="132.14" cy="53.17" r="3"/>
+<circle class="pt val" cx="158.86" cy="59.11" r="3"/>
+<circle class="pt val" cx="185.57" cy="65.97" r="3"/>
+<circle class="pt val" cx="239.00" cy="75.75" r="3"/>
+<circle class="pt val" cx="292.43" cy="76.77" r="3"/>
+<circle class="pt val" cx="345.86" cy="78.15" r="3"/>
+<circle class="pt val" cx="426.00" cy="76.37" r="3"/>
+<text class="axlab" x="239.00" y="284.00">max_depth  (모델 복잡도 →)</text>
+<text class="axlab" transform="translate(11,131.00) rotate(-90)" x="0" y="0">MAE</text>
+</svg></div>
+      <div class="panel"><div class="ptitle">복잡도 vs R²</div><div class="pmeta">depth 6에서 Val R² 정점 후 하락</div><svg viewBox="0 0 440 290" class="chart" role="img">
+<line class="grid" x1="52.00" y1="248.00" x2="426.00" y2="248.00"/>
+<text class="tick ty" x="44.00" y="251.50">0.30</text>
+<line class="grid" x1="52.00" y1="214.57" x2="426.00" y2="214.57"/>
+<text class="tick ty" x="44.00" y="218.07">0.40</text>
+<line class="grid" x1="52.00" y1="181.14" x2="426.00" y2="181.14"/>
+<text class="tick ty" x="44.00" y="184.64">0.50</text>
+<line class="grid" x1="52.00" y1="147.71" x2="426.00" y2="147.71"/>
+<text class="tick ty" x="44.00" y="151.21">0.60</text>
+<line class="grid" x1="52.00" y1="114.29" x2="426.00" y2="114.29"/>
+<text class="tick ty" x="44.00" y="117.79">0.70</text>
+<line class="grid" x1="52.00" y1="80.86" x2="426.00" y2="80.86"/>
+<text class="tick ty" x="44.00" y="84.36">0.80</text>
+<line class="grid" x1="52.00" y1="47.43" x2="426.00" y2="47.43"/>
+<text class="tick ty" x="44.00" y="50.93">0.90</text>
+<line class="grid" x1="52.00" y1="14.00" x2="426.00" y2="14.00"/>
+<text class="tick ty" x="44.00" y="17.50">1.00</text>
+<text class="tick tx" x="52.00" y="264.00">1</text>
+<text class="tick tx" x="78.71" y="264.00">2</text>
+<text class="tick tx" x="105.43" y="264.00">3</text>
+<text class="tick tx" x="132.14" y="264.00">4</text>
+<text class="tick tx" x="185.57" y="264.00">6</text>
+<text class="tick tx" x="239.00" y="264.00">8</text>
+<text class="tick tx" x="292.43" y="264.00">10</text>
+<text class="tick tx" x="345.86" y="264.00">12</text>
+<text class="tick tx" x="426.00" y="264.00">15</text>
+<line class="axis" x1="52.00" y1="248.00" x2="426.00" y2="248.00"/>
+<line class="mark" x1="185.57" y1="14.00" x2="185.57" y2="248.00"/>
+<text class="annot" x="192.57" y="27.00">Val R² 정점 · depth 6</text>
+<path class="ln train" d="M52.00,228.40 L78.71,188.21 L105.43,149.93 L132.14,109.36 L158.86,71.10 L185.57,38.51 L239.00,16.28 L292.43,14.06 L345.86,14.00 L426.00,14.00"/>
+<circle class="pt train" cx="52.00" cy="228.40" r="3"/>
+<circle class="pt train" cx="78.71" cy="188.21" r="3"/>
+<circle class="pt train" cx="105.43" cy="149.93" r="3"/>
+<circle class="pt train" cx="132.14" cy="109.36" r="3"/>
+<circle class="pt train" cx="158.86" cy="71.10" r="3"/>
+<circle class="pt train" cx="185.57" cy="38.51" r="3"/>
+<circle class="pt train" cx="239.00" cy="16.28" r="3"/>
+<circle class="pt train" cx="292.43" cy="14.06" r="3"/>
+<circle class="pt train" cx="345.86" cy="14.00" r="3"/>
+<circle class="pt train" cx="426.00" cy="14.00" r="3"/>
+<path class="ln val" d="M52.00,239.13 L78.71,217.57 L105.43,209.91 L132.14,202.77 L158.86,197.80 L185.57,191.88 L239.00,191.95 L292.43,194.55 L345.86,199.11 L426.00,203.59"/>
+<circle class="pt val" cx="52.00" cy="239.13" r="3"/>
+<circle class="pt val" cx="78.71" cy="217.57" r="3"/>
+<circle class="pt val" cx="105.43" cy="209.91" r="3"/>
+<circle class="pt val" cx="132.14" cy="202.77" r="3"/>
+<circle class="pt val" cx="158.86" cy="197.80" r="3"/>
+<circle class="pt val" cx="185.57" cy="191.88" r="3"/>
+<circle class="pt val" cx="239.00" cy="191.95" r="3"/>
+<circle class="pt val" cx="292.43" cy="194.55" r="3"/>
+<circle class="pt val" cx="345.86" cy="199.11" r="3"/>
+<circle class="pt val" cx="426.00" cy="203.59" r="3"/>
+<text class="axlab" x="239.00" y="284.00">max_depth  (모델 복잡도 →)</text>
+<text class="axlab" transform="translate(11,131.00) rotate(-90)" x="0" y="0">R²</text>
+</svg></div>
+    </div>
+    <div class="legend"><span class="train"><i></i>Train</span><span class="val"><i></i>Validation</span></div>
+    <figcaption><code>n_estimators</code> 300 고정, <code>max_depth</code>만 1 → 15로 변화. MAE 기준으로는 Validation 곡선이 하락 후 평탄해질 뿐 상승 구간이 없어 과적합 시점을 특정할 수 없다. 반면 R² 기준으로는 <code>max_depth</code> 6에서 Val R² 0.4679로 정점을 찍고 이후 0.4328까지 하락해 <strong>전환점이 명확히 드러난다.</strong> Best 모델의 깊이를 6으로 정한 근거다.</figcaption>
+  </figure>
+
+  <div class="finding">
+    <span class="flab">핵심 발견 · 지표에 따라 과적합이 보이거나 감춰진다</span>
+    <p>Perfect 모델의 Val MAE(0.5061)는 Baseline(0.5433)보다 <em>좋다.</em> 그러나 Val R²는 0.3855 → 0.2830, Test R²는 0.3721 → <strong>0.1686</strong>으로 무너진다. Validation 오차를 분해하면 이유가 드러난다. Perfect 모델은 오차 중앙값이 0.433 → <strong>0.286</strong>으로 개선되는 대신, 최대 오차가 3.289 → <strong>4.492</strong>로 커지고 |오차| &gt; 1.5인 샘플이 43건 → 63건으로 늘어 이들이 전체 제곱오차의 <strong>46.6%</strong>(Baseline 32.5%)를 차지한다. 즉 <strong>쉬운 샘플은 더 정확해지지만 어려운 샘플에서 확신을 갖고 크게 빗나간다.</strong> 오차를 단순 합산하는 MAE는 이 손익을 상쇄시키고, 제곱하는 R²·MSE는 소수의 대형 오답에 벌점을 주어 성능 저하를 드러낸다.</p>
+  </div>
+
+  <h3>1.6 결과 해석</h3>
+  <ol class="interp">
+    <li>
+      <h4>Train 성능은 일반화 성능의 지표가 아니다</h4>
+      <p>Perfect 모델은 Train R²가 1.0000으로 완벽하지만 Test R²는 0.1686으로 세 모델 중 최하위다. 학습 데이터를 완전히 재현하는 능력과 새로운 와인을 예측하는 능력 사이에는 상관이 없었다.</p>
+    </li>
+    <li>
+      <h4>Train–Val gap은 단독 판단 기준이 될 수 없다</h4>
+      <p>gap이 가장 작은 모델은 <code>max_depth</code> = 1 (gap 0.0339)이지만 Val R²는 0.3265로 최하위다. Train조차 맞히지 못하는 고편향 모델이라 <em>양쪽 모두 똑같이 나빠</em> 차이가 없을 뿐이다. 따라서 <strong>① Validation 성능으로 후보를 거른 뒤 ② 그 안에서 gap을 비교</strong>하는 순서가 타당하며, gap을 1차 기준으로 삼으면 과소적합 모델을 선택하게 된다.</p>
+    </li>
+    <li>
+      <h4>Bias와 Variance는 교환 관계로 움직였다</h4>
+      <p><code>max_depth</code>를 1 → 15로 늘리자 Train MAE는 0.5484 → 0.0006으로 <strong>Bias가 소멸</strong>하는 반면 gap은 0.0339 → 0.4541로 <strong>Variance가 증가</strong>했다. 두 항의 합인 Val R²는 depth 6에서 최소 오차를 기록했다. Best 모델은 이 지점에 행·열 샘플링(0.8 / 0.6)을 더해 Variance를 추가로 억제한 구성이다.</p>
+    </li>
+    <li>
+      <h4>줄일 수 없는 오차가 존재한다</h4>
+      <p>탐색한 후보 100개 중 어느 것도 Val MAE 0.43 아래로 내려가지 못했다. <code>quality</code>는 사람이 매긴 관능 평가 점수여서 동일한 물리화학 조성에도 평가자 간 편차가 존재한다. 이 하한부터는 하이퍼파라미터가 아니라 데이터와 변수 자체를 개선해야 한다.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="pagebreak">
+  <div class="shead"><span class="snum">2</span><h2>조별 토의</h2></div>
+
+  <div class="todo noprint">
+    <span class="flab">작성 필요</span>
+    <p>이 절은 조원들의 실제 실험 결과가 있어야 채울 수 있습니다. 아래 표에 각자의 설정값과 성능을 적은 뒤, 그 아래 세 항목을 조별 논의 결과로 바꿔 주세요. 밑줄 친 빈칸이 채워야 할 자리입니다.</p>
+  </div>
+
+  <h3>2.1 조원별 실험 결과 비교</h3>
+  <div class="tw">
+    <table>
+      <caption>Bias 특성은 Train MAE로, Variance 특성은 gap으로 판단한다. 두 값을 함께 적어야 모델의 성격이 드러난다.</caption>
+      <thead><tr>
+        <th>조원</th><th>핵심 설정</th><th>Train MAE</th><th>Val MAE</th><th>Test MAE</th><th>gap</th><th>Val R²</th><th>특성</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>본인</td><td class="mono" style="font-size:11.5px">depth 6 · lr 0.05 · sub 0.8 · ES 50</td><td class="n">0.0043</td><td class="n">0.4364</td><td class="n">0.4357</td><td class="n">0.4322</td><td class="n">0.4966</td><td>Variance 억제형</td></tr>
+        <tr><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+        <tr><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+        <tr><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+        <tr><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.2 조별 Best Model 선정과 근거</h3>
+  <p>선정 모델: <span class="fill">&nbsp;</span> (조원 <span class="fill">&nbsp;</span>)</p>
+  <p>선정 기준은 <strong>① Validation 성능이 가장 우수할 것, ② 동등한 성능의 후보 중에서는 Train–Val gap이 작을 것</strong> 순으로 적용한다. gap을 1차 기준으로 두면 <code>max_depth</code> = 1처럼 Train조차 학습하지 못한 고편향 모델이 선정되는 문제가 있으므로, 반드시 Validation 성능을 먼저 만족시킨 후보군 내에서 비교한다. 또한 <strong>MAE와 R²를 함께 확인</strong>한다. 본 실습에서 과적합 모델은 MAE로는 오히려 우수해 보였고 R²로만 문제가 드러났기 때문이다.</p>
+  <p class="fill" style="display:block;max-width:none">&nbsp;</p>
+
+  <h3>2.3 모델별 Bias / Variance 특성 비교</h3>
+  <ul class="plain">
+    <li><strong>고편향(High Bias) 유형</strong> — Train MAE가 높고 gap이 작다. 얕은 깊이·적은 라운드·강한 규제의 조합에서 나타나며, 성능을 올릴 여지가 아직 남아 있다. 해당 조원: <span class="fill">&nbsp;</span></li>
+    <li><strong>고분산(High Variance) 유형</strong> — Train MAE가 0에 가깝고 gap이 크다. Test R²가 특히 크게 떨어지는지 확인하면 과적합 피해를 정량화할 수 있다. 해당 조원: <span class="fill">&nbsp;</span></li>
+    <li><strong>균형(Balanced) 유형</strong> — Validation 성능이 가장 좋은 지점. 이 실습에서는 Train을 상당히 적합하면서도 샘플링·학습률 조절로 Variance를 억제한 구성이 여기에 해당했다. 해당 조원: <span class="fill">&nbsp;</span></li>
+  </ul>
+
+  <h3>2.4 실험을 통해 확인한 주요 시사점</h3>
+  <ul class="plain">
+    <li><strong>평가 지표를 하나만 보면 과적합을 놓칠 수 있다.</strong> MAE만 확인했다면 Perfect 모델을 Baseline보다 나은 모델로 오판했을 것이다. 오차의 <em>크기 분포</em>까지 확인해야 모델의 실패 방식을 알 수 있다.</li>
+    <li><strong>Learning Curve만으로는 최적점을 찾지 못하는 경우가 있다.</strong> Perfect 모델은 20라운드 만에 Train 잔차가 소진되어 이후 곡선이 완전히 평탄했다. 부스팅 라운드 축이 아니라 <em>모델 복잡도 축</em>(<code>max_depth</code>)에서 스윕해야 전환점이 드러났다.</li>
+    <li><strong>Early Stopping은 라운드 수 튜닝을 대체한다.</strong> <code>n_estimators</code>를 크게 잡고 Validation에 위임하면 최적 라운드를 직접 탐색할 필요가 없다. 단 xgboost 2.0 이상에서는 <code>early_stopping_rounds</code>가 <code>fit()</code>이 아닌 생성자 인자다.</li>
+    <li class="fill" style="display:list-item">&nbsp;</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Wine Quality Data Set · UCI Machine Learning Repository (id 186)</span>
+  <span>XGBoost 3.2.0 · scikit-learn 1.9.0 · Python 3.11</span>
+  <span>random_state = 42 고정</span>
+</footer>
+
+</div>
