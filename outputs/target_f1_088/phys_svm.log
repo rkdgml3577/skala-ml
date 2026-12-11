@@ -1,0 +1,12 @@
+SVM_phys_C1 fold 1 24
+SVM_phys_C1 fold 2 49
+SVM_phys_C1 fold 3 72
+RESULT {'model': 'SVM_phys_C1', 'F1': 0.7939698492462312, 'AUC': 0.8430799820048522, 'SPEC': 0.6169001751313485, 'passed_toxic': 875, 'threshold': 0.395, 'seconds': 72}
+SVM_phys_C10 fold 1 23
+SVM_phys_C10 fold 2 52
+SVM_phys_C10 fold 3 74
+RESULT {'model': 'SVM_phys_C10', 'F1': 0.8047850208044383, 'AUC': 0.8550784074294254, 'SPEC': 0.6838879159369528, 'passed_toxic': 722, 'threshold': 0.415, 'seconds': 75}
+SVM_phys_C100 fold 1 22
+SVM_phys_C100 fold 2 49
+SVM_phys_C100 fold 3 85
+RESULT {'model': 'SVM_phys_C100', 'F1': 0.8010927095782824, 'AUC': 0.8488199521200532, 'SPEC': 0.6558669001751314, 'passed_toxic': 786, 'threshold': 0.4, 'seconds': 85}

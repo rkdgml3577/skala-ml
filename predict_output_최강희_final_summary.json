@@ -1,0 +1,21 @@
+{
+  "retrained": false,
+  "source": "outputs/target_f1_088/maximize_f1",
+  "selection": {
+    "models": {
+      "baseline_B": 0.16666666666666666,
+      "lgb_rich": 0.3333333333333333,
+      "lgb_rich_deep": 0.5
+    },
+    "threshold": 0.325,
+    "oof_F1": 0.8370593740251637
+  },
+  "rows": 927,
+  "changed_rows": 5,
+  "class_counts": {
+    "0": 363,
+    "1": 564
+  },
+  "exact_train_smiles_matches": 0,
+  "note": "Existing OOF score belongs to the saved model selection; final input labels are unavailable, so final F1 is unknown."
+}

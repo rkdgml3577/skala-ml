@@ -1,0 +1,10 @@
+{
+  "model": "mean_meta",
+  "threshold": 0.395,
+  "OOF_F1": 0.834652228238234,
+  "base_models": [
+    "baseline_B",
+    "lgb_rich",
+    "lgb_rich_deep"
+  ]
+}

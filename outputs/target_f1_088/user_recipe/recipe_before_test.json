@@ -1,0 +1,13 @@
+{
+  "models": [
+    "baseline_A",
+    "baseline_B",
+    "SVM_ecfp_C10"
+  ],
+  "weights": [
+    0.25,
+    0.25,
+    0.5
+  ],
+  "threshold": 0.39
+}

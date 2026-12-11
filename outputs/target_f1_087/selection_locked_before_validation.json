@@ -1,0 +1,12 @@
+{
+  "models": [
+    "RF_F6",
+    "LGB_count_r3"
+  ],
+  "weights": [
+    0.75,
+    0.25
+  ],
+  "threshold": 0.405,
+  "oof_selection_f1": 0.8165901750807412
+}

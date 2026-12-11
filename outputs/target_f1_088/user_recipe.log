@@ -1,0 +1,14 @@
+OOF SVM_ecfp_C10 1
+OOF SVM_ecfp_C10 2
+OOF SVM_ecfp_C10 3
+{'stage': 'train_OOF', 'model': 'LGB_AB + TanimotoSVM', 'F1': 0.8114501199862872, 'AUC': 0.8586849081765453, 'SPEC': 0.6751313485113836, 'passed_toxic': 742, 'threshold': 0.39}
+{'stage': 'validation', 'model': 'LGB_AB + TanimotoSVM', 'F1': 0.8229813664596274, 'AUC': 0.8700243874584569, 'SPEC': 0.7003942181340341, 'passed_toxic': 228, 'threshold': 0.39}
+      stage                model       F1      AUC     SPEC  passed_toxic  threshold
+  train_OOF LGB_AB + TanimotoSVM 0.811450 0.858685 0.675131           742       0.39
+ validation LGB_AB + TanimotoSVM 0.822981 0.870024 0.700394           228       0.39
+legacy_test LGB_AB + TanimotoSVM 0.824324 0.885674 0.707349           223       0.39
+legacy_test           baseline_A 0.821918 0.883580 0.724409           210       0.39
+legacy_test           baseline_B 0.817989 0.885132 0.725722           209       0.39
+legacy_test         SVM_ecfp_C10 0.805741 0.859131 0.662730           257       0.39
+Computing 217 RDKit descriptors
+DONE 927

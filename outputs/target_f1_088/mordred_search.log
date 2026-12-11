@@ -1,0 +1,12 @@
+LGB_mordred fold 1 51
+LGB_mordred fold 2 104
+LGB_mordred fold 3 163
+RESULT {'model': 'LGB_mordred', 'F1': 0.8115410273515677, 'AUC': 0.8636880412603031, 'SPEC': 0.6330998248686515, 'passed_toxic': 838, 'threshold': 0.2, 'seconds': 163}
+LGB_rich_mordred fold 1 62
+LGB_rich_mordred fold 2 113
+LGB_rich_mordred fold 3 171
+RESULT {'model': 'LGB_rich_mordred', 'F1': 0.8168067226890756, 'AUC': 0.8655124600330982, 'SPEC': 0.6519264448336253, 'passed_toxic': 795, 'threshold': 0.225, 'seconds': 171}
+LGB_mordred_top512 fold 1 45
+LGB_mordred_top512 fold 2 103
+LGB_mordred_top512 fold 3 162
+RESULT {'model': 'LGB_mordred_top512', 'F1': 0.811864406779661, 'AUC': 0.8626538826137952, 'SPEC': 0.658493870402802, 'passed_toxic': 780, 'threshold': 0.29, 'seconds': 162}

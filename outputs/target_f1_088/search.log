@@ -1,0 +1,80 @@
+FEATURE m2c (8349, 2048)
+FEATURE m3c (8349, 4096)
+FEATURE fm2 (8349, 2048)
+baseline_A fold 1
+baseline_A fold 2
+baseline_A fold 3
+RESULT {'model': 'baseline_A', 'F1': 0.8174232309746329, 'AUC': 0.866253072832147, 'SPEC': 0.6418563922942206, 'passed_toxic': 818, 'threshold': 0.2, 'seconds': 15}
+baseline_B fold 1
+baseline_B fold 2
+baseline_B fold 3
+RESULT {'model': 'baseline_B', 'F1': 0.8142225246682545, 'AUC': 0.8661246967335593, 'SPEC': 0.6672504378283712, 'passed_toxic': 760, 'threshold': 0.275, 'seconds': 18}
+lgb_A_chiral fold 1
+lgb_A_chiral fold 2
+lgb_A_chiral fold 3
+RESULT {'model': 'lgb_A_chiral', 'F1': 0.8161404693567449, 'AUC': 0.866418965600347, 'SPEC': 0.6580560420315237, 'passed_toxic': 781, 'threshold': 0.25, 'seconds': 15}
+lgb_B_chiral fold 1
+lgb_B_chiral fold 2
+lgb_B_chiral fold 3
+RESULT {'model': 'lgb_B_chiral', 'F1': 0.8176777012266846, 'AUC': 0.8660142354472278, 'SPEC': 0.6528021015761821, 'passed_toxic': 793, 'threshold': 0.23, 'seconds': 19}
+lgb_A_r3 fold 1
+lgb_A_r3 fold 2
+lgb_A_r3 fold 3
+RESULT {'model': 'lgb_A_r3', 'F1': 0.8180006642311525, 'AUC': 0.8668993717765389, 'SPEC': 0.6348511383537653, 'passed_toxic': 834, 'threshold': 0.2, 'seconds': 19}
+lgb_B_r3 fold 1
+lgb_B_r3 fold 2
+lgb_B_r3 fold 3
+RESULT {'model': 'lgb_B_r3', 'F1': 0.8154761904761905, 'AUC': 0.8677073057086393, 'SPEC': 0.6247810858143608, 'passed_toxic': 857, 'threshold': 0.175, 'seconds': 22}
+lgb_rich fold 1
+lgb_rich fold 2
+lgb_rich fold 3
+RESULT {'model': 'lgb_rich', 'F1': 0.8166525063721325, 'AUC': 0.8687008146017772, 'SPEC': 0.6685639229422067, 'passed_toxic': 757, 'threshold': 0.265, 'seconds': 24}
+lgb_compact fold 1
+lgb_compact fold 2
+lgb_compact fold 3
+RESULT {'model': 'lgb_compact', 'F1': 0.8121844496802424, 'AUC': 0.8630660839666449, 'SPEC': 0.647985989492119, 'passed_toxic': 804, 'threshold': 0.23, 'seconds': 15}
+lgb_B_slow fold 1
+lgb_B_slow fold 2
+lgb_B_slow fold 3
+RESULT {'model': 'lgb_B_slow', 'F1': 0.8134081902245707, 'AUC': 0.8655904657851186, 'SPEC': 0.6199649737302977, 'passed_toxic': 868, 'threshold': 0.245, 'seconds': 38}
+lgb_rich_slow fold 1
+lgb_rich_slow fold 2
+lgb_rich_slow fold 3
+RESULT {'model': 'lgb_rich_slow', 'F1': 0.8148024670778463, 'AUC': 0.8666738700814604, 'SPEC': 0.6366024518388792, 'passed_toxic': 830, 'threshold': 0.265, 'seconds': 62}
+lgb_rich_deep fold 1
+lgb_rich_deep fold 2
+lgb_rich_deep fold 3
+RESULT {'model': 'lgb_rich_deep', 'F1': 0.819813829787234, 'AUC': 0.8692062854480309, 'SPEC': 0.6387915936952715, 'passed_toxic': 825, 'threshold': 0.185, 'seconds': 69}
+lgb_rich_top512 fold 1
+lgb_rich_top512 fold 2
+lgb_rich_top512 fold 3
+RESULT {'model': 'lgb_rich_top512', 'F1': 0.8145805592543276, 'AUC': 0.8661250984109643, 'SPEC': 0.6339754816112084, 'passed_toxic': 836, 'threshold': 0.245, 'seconds': 25}
+lgb_rich_top2048 fold 1
+lgb_rich_top2048 fold 2
+lgb_rich_top2048 fold 3
+RESULT {'model': 'lgb_rich_top2048', 'F1': 0.8143094841930116, 'AUC': 0.8672049679461432, 'SPEC': 0.6330998248686515, 'passed_toxic': 838, 'threshold': 0.23, 'seconds': 215}
+lgb_compact_reg fold 1
+lgb_compact_reg fold 2
+lgb_compact_reg fold 3
+RESULT {'model': 'lgb_compact_reg', 'F1': 0.8080564641074195, 'AUC': 0.8593176304246534, 'SPEC': 0.6773204903677759, 'passed_toxic': 737, 'threshold': 0.4, 'seconds': 14}
+RF_rich fold 1
+RF_rich fold 2
+RF_rich fold 3
+RESULT {'model': 'RF_rich', 'F1': 0.814359315273392, 'AUC': 0.861033596298141, 'SPEC': 0.6313485113835376, 'passed_toxic': 842, 'threshold': 0.405, 'seconds': 395}
+ET_rich fold 1
+ET_rich fold 2
+ET_rich fold 3
+RESULT {'model': 'ET_rich', 'F1': 0.8157585917854149, 'AUC': 0.8601764970516879, 'SPEC': 0.6466725043782837, 'passed_toxic': 807, 'threshold': 0.395, 'seconds': 1107}
+SVM_mix_C1 fold 1
+SVM_mix_C1 fold 2
+SVM_mix_C1 fold 3
+RESULT {'model': 'SVM_mix_C1', 'F1': 0.7870309414088216, 'AUC': 0.8319254808078536, 'SPEC': 0.5796847635726795, 'passed_toxic': 960, 'threshold': 0.38, 'seconds': 25}
+SVM_mix_C10 fold 1
+SVM_mix_C10 fold 2
+SVM_mix_C10 fold 3
+RESULT {'model': 'SVM_mix_C10', 'F1': 0.8051507963402237, 'AUC': 0.855622680312987, 'SPEC': 0.6492994746059545, 'passed_toxic': 801, 'threshold': 0.385, 'seconds': 26}
+SVM_mix_C100 fold 1
+SVM_mix_C100 fold 2
+SVM_mix_C100 fold 3
+RESULT {'model': 'SVM_mix_C100', 'F1': 0.7986289631533847, 'AUC': 0.8472030398945999, 'SPEC': 0.658493870402802, 'passed_toxic': 780, 'threshold': 0.415, 'seconds': 27}
+LOCKED SELECTION {'models': {'baseline_A': 0.16666666666666666, 'lgb_rich_deep': 0.6666666666666666, 'RF_rich': 0.16666666666666666}, 'threshold': 0.215, 'oof_selection_F1': 0.8211153400628827}

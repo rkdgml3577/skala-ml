@@ -1,0 +1,10 @@
+train.csv batch 0 seconds 5
+train.csv batch 10 seconds 12
+train.csv batch 20 seconds 20
+train.csv batch 30 seconds 28
+train.csv batch 40 seconds 39
+train.csv batch 50 seconds 50
+train.csv batch 60 seconds 61
+SAVED foundation.npy (8349, 2048)
+predict_input.csv batch 0 seconds 67
+SAVED foundation_predict.npy (927, 2048)

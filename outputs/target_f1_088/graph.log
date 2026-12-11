@@ -1,0 +1,32 @@
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/rkdgml/.cache/fontconfig
+	/Users/rkdgml/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/rkdgml/.cache/fontconfig
+	/Users/rkdgml/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+graph_fold0 epoch 5 loss 0.4859 seconds 12
+graph_fold0 epoch 10 loss 0.4087 seconds 24
+graph_fold0 epoch 15 loss 0.3544 seconds 37
+graph_fold0 epoch 20 loss 0.2932 seconds 49
+graph_fold0 epoch 25 loss 0.2626 seconds 62
+graph_fold0 epoch 30 loss 0.2444 seconds 74
+graph_fold1 epoch 5 loss 0.4812 seconds 11
+graph_fold1 epoch 10 loss 0.3981 seconds 23
+graph_fold1 epoch 15 loss 0.339 seconds 36
+graph_fold1 epoch 20 loss 0.287 seconds 48
+graph_fold1 epoch 25 loss 0.2521 seconds 60
+graph_fold1 epoch 30 loss 0.24 seconds 73
+graph_fold2 epoch 5 loss 0.4772 seconds 11
+graph_fold2 epoch 10 loss 0.3912 seconds 25
+graph_fold2 epoch 15 loss 0.3182 seconds 39
+graph_fold2 epoch 20 loss 0.2767 seconds 55
+graph_fold2 epoch 25 loss 0.2467 seconds 70
+graph_fold2 epoch 30 loss 0.2288 seconds 85
+RESULT 10 F1 0.7871661347219889 AUC 0.829499750960009 threshold 0.38499999999999984
+RESULT 20 F1 0.7917232021709634 AUC 0.8334312890631277 threshold 0.33499999999999985
+RESULT 30 F1 0.7916111850865513 AUC 0.8335035909959994 threshold 0.2499999999999999

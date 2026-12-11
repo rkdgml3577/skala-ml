@@ -1,0 +1,10 @@
+{
+  "models": {
+    "lgb_A_r3": 0.25,
+    "lgb_rich": 0.75
+  },
+  "threshold": 0.18,
+  "dev_group_oof_F1": 0.8206528484547598,
+  "selection_validation_F1": 0.8252032520325203,
+  "target_F1": 0.88
+}

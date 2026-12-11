@@ -1,0 +1,24 @@
+LGB_foundation fold 1 32
+LGB_foundation fold 2 64
+LGB_foundation fold 3 95
+RESULT {'model': 'LGB_foundation', 'F1': 0.8107391448458734, 'AUC': 0.8604890020726554, 'SPEC': 0.62215411558669, 'passed_toxic': 863, 'threshold': 0.275, 'seconds': 95}
+LGB_foundation_rich fold 1 54
+LGB_foundation_rich fold 2 114
+LGB_foundation_rich fold 3 170
+RESULT {'model': 'LGB_foundation_rich', 'F1': 0.8143311568725934, 'AUC': 0.863897234852745, 'SPEC': 0.6427320490367776, 'passed_toxic': 816, 'threshold': 0.27, 'seconds': 170}
+LGB_foundation_reg fold 1 36
+LGB_foundation_reg fold 2 68
+LGB_foundation_reg fold 3 97
+RESULT {'model': 'LGB_foundation_reg', 'F1': 0.8061569688768606, 'AUC': 0.8569454843426147, 'SPEC': 0.647985989492119, 'passed_toxic': 804, 'threshold': 0.36, 'seconds': 97}
+SVM_foundation_C1 fold 1 2
+SVM_foundation_C1 fold 2 4
+SVM_foundation_C1 fold 3 7
+RESULT {'model': 'SVM_foundation_C1', 'F1': 0.7961131946812138, 'AUC': 0.8476799113096289, 'SPEC': 0.6471103327495622, 'passed_toxic': 806, 'threshold': 0.415, 'seconds': 7}
+SVM_foundation_C10 fold 1 2
+SVM_foundation_C10 fold 2 5
+SVM_foundation_C10 fold 3 7
+RESULT {'model': 'SVM_foundation_C10', 'F1': 0.8042715970672617, 'AUC': 0.851148476035926, 'SPEC': 0.5507880910683012, 'passed_toxic': 1026, 'threshold': 0.285, 'seconds': 7}
+SVM_foundation_C100 fold 1 3
+SVM_foundation_C100 fold 2 5
+SVM_foundation_C100 fold 3 7
+RESULT {'model': 'SVM_foundation_C100', 'F1': 0.8050417416925847, 'AUC': 0.8501370523305324, 'SPEC': 0.5950087565674256, 'passed_toxic': 925, 'threshold': 0.33, 'seconds': 7}

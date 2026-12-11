@@ -1,0 +1,25 @@
+Computing 217 RDKit descriptors
+RAW FEATURES {'A': 5842, 'B': 8914}
+OOF clip=False fold=1/3 elapsed=77s
+OOF clip=False fold=2/3 elapsed=90s
+OOF clip=False fold=3/3 elapsed=108s
+OOF clip=True fold=1/3 elapsed=145s
+OOF clip=True fold=2/3 elapsed=161s
+OOF clip=True fold=3/3 elapsed=178s
+     stage  clip model   OOF_F1       F1      AUC     SPEC  passed_toxic  threshold
+validation False     A 0.817713 0.822880 0.876246 0.653088           264       0.20
+validation False     B 0.814688 0.824859 0.878724 0.691196           235       0.28
+validation False  mean 0.816799 0.822709 0.878399 0.641261           273       0.18
+validation  True     A 0.817423 0.820513 0.876031 0.653088           264       0.20
+validation  True     B 0.813985 0.823289 0.878169 0.680683           243       0.27
+validation  True  mean 0.815496 0.822716 0.878188 0.628121           283       0.16
+FINAL OOF fold=1/3
+FINAL OOF fold=2/3
+FINAL OOF fold=3/3
+TEST
+model       F1      AUC     SPEC  passed_toxic  threshold
+    A 0.819572 0.883580 0.671916           250       0.28
+    B 0.823347 0.885132 0.696850           231       0.32
+ mean 0.828600 0.885277 0.675853           247       0.27
+Computing 217 RDKit descriptors
+DONE used_features {'A': 5719, 'B': 8429} prediction_rows 927 seconds 288

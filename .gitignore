@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.bak
+# 모델 바이너리/대용량 데이터
+*.pt
+*.joblib
+*.npy
+*.pkl
+train.csv

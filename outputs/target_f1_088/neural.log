@@ -1,0 +1,8 @@
+MLP_compact_20 1 1
+MLP_compact_20 2 3
+MLP_compact_20 3 4
+RESULT MLP_compact_20 {'F1': 0.8024794772993802, 'AUC': 0.8452874403509054, 'SPEC': 0.6282837127845884, 'passed_toxic': 849, 'threshold': 0.245}
+MLP_compact_40 1 2
+MLP_compact_40 2 3
+MLP_compact_40 3 5
+RESULT MLP_compact_40 {'F1': 0.8047669120224326, 'AUC': 0.8496142290203891, 'SPEC': 0.7000875656742557, 'passed_toxic': 685, 'threshold': 0.33}

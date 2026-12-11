@@ -1,0 +1,219 @@
+{
+  "baseline_A": {
+    "recipe": "A",
+    "family": "lgb"
+  },
+  "baseline_B": {
+    "recipe": "B",
+    "family": "lgb"
+  },
+  "lgb_A_chiral": {
+    "recipe": "A_chiral",
+    "family": "lgb"
+  },
+  "lgb_B_chiral": {
+    "recipe": "B_chiral",
+    "family": "lgb"
+  },
+  "lgb_A_r3": {
+    "recipe": "A_r3",
+    "family": "lgb"
+  },
+  "lgb_B_r3": {
+    "recipe": "B_r3",
+    "family": "lgb"
+  },
+  "lgb_rich": {
+    "recipe": "rich",
+    "family": "lgb"
+  },
+  "lgb_compact": {
+    "recipe": "compact",
+    "family": "lgb"
+  },
+  "lgb_B_slow": {
+    "recipe": "B",
+    "family": "lgb",
+    "n_estimators": 1500,
+    "learning_rate": 0.02,
+    "num_leaves": 31,
+    "min_child_samples": 10,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 5
+  },
+  "lgb_rich_slow": {
+    "recipe": "rich",
+    "family": "lgb",
+    "n_estimators": 1500,
+    "learning_rate": 0.02,
+    "num_leaves": 31,
+    "min_child_samples": 10,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 5
+  },
+  "lgb_rich_deep": {
+    "recipe": "rich",
+    "family": "lgb",
+    "n_estimators": 700,
+    "num_leaves": 127,
+    "min_child_samples": 5,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 5
+  },
+  "lgb_rich_top512": {
+    "recipe": "rich",
+    "family": "lgb",
+    "select": 512,
+    "n_estimators": 1000,
+    "num_leaves": 31,
+    "learning_rate": 0.03
+  },
+  "lgb_rich_top2048": {
+    "recipe": "rich",
+    "family": "lgb",
+    "select": 2048,
+    "n_estimators": 1000,
+    "num_leaves": 31,
+    "learning_rate": 0.03
+  },
+  "lgb_compact_reg": {
+    "recipe": "compact",
+    "family": "lgb",
+    "n_estimators": 1000,
+    "num_leaves": 15,
+    "learning_rate": 0.03,
+    "min_child_samples": 30,
+    "reg_lambda": 10
+  },
+  "RF_rich": {
+    "recipe": "rich",
+    "family": "rf"
+  },
+  "ET_rich": {
+    "recipe": "rich",
+    "family": "et"
+  },
+  "SVM_mix_C1": {
+    "recipe": "B",
+    "family": "svm",
+    "C": 1
+  },
+  "SVM_mix_C10": {
+    "recipe": "B",
+    "family": "svm",
+    "C": 10
+  },
+  "SVM_mix_C100": {
+    "recipe": "B",
+    "family": "svm",
+    "C": 100
+  },
+  "MLP_compact_20": {
+    "recipe": "compact",
+    "family": "mlp",
+    "epochs": 20
+  },
+  "MLP_compact_40": {
+    "recipe": "compact",
+    "family": "mlp",
+    "epochs": 40
+  },
+  "SVM_phys_C1": {
+    "recipe": "B",
+    "family": "svm_phys",
+    "C": 1
+  },
+  "SVM_phys_C10": {
+    "recipe": "B",
+    "family": "svm_phys",
+    "C": 10
+  },
+  "SVM_phys_C100": {
+    "recipe": "B",
+    "family": "svm_phys",
+    "C": 100
+  },
+  "LGB_mordred": {
+    "recipe": "mordred",
+    "family": "lgb"
+  },
+  "LGB_rich_mordred": {
+    "recipe": "rich_mordred",
+    "family": "lgb"
+  },
+  "LGB_mordred_top512": {
+    "recipe": "rich_mordred",
+    "family": "lgb",
+    "select": 512,
+    "num_leaves": 31,
+    "n_estimators": 1000,
+    "learning_rate": 0.03
+  },
+  "Graph_epoch10": {
+    "recipe": "B",
+    "family": "graph",
+    "epochs": 10
+  },
+  "Graph_epoch20": {
+    "recipe": "B",
+    "family": "graph",
+    "epochs": 20
+  },
+  "Graph_epoch30": {
+    "recipe": "B",
+    "family": "graph",
+    "epochs": 30
+  },
+  "LGB_foundation": {
+    "recipe": "foundation",
+    "family": "lgb",
+    "num_leaves": 31,
+    "reg_lambda": 5
+  },
+  "LGB_foundation_rich": {
+    "recipe": "foundation_rich",
+    "family": "lgb",
+    "num_leaves": 63,
+    "reg_lambda": 5
+  },
+  "LGB_foundation_reg": {
+    "recipe": "foundation",
+    "family": "lgb",
+    "num_leaves": 15,
+    "n_estimators": 1000,
+    "learning_rate": 0.03,
+    "reg_lambda": 10
+  },
+  "SVM_foundation_C1": {
+    "recipe": "B",
+    "family": "svm_foundation",
+    "C": 1
+  },
+  "SVM_foundation_C10": {
+    "recipe": "B",
+    "family": "svm_foundation",
+    "C": 10
+  },
+  "SVM_foundation_C100": {
+    "recipe": "B",
+    "family": "svm_foundation",
+    "C": 100
+  },
+  "Foundation_finetune3": {
+    "recipe": "B",
+    "family": "graph",
+    "epochs": 3,
+    "foundation": true
+  },
+  "Foundation_finetune6": {
+    "recipe": "B",
+    "family": "graph",
+    "epochs": 6,
+    "foundation": true
+  },
+  "SVM_ecfp_C10": {
+    "recipe": "B",
+    "family": "svm_ecfp",
+    "C": 10
+  }
+}

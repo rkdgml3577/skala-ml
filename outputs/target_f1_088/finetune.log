@@ -1,0 +1,20 @@
+foundation_fold0 epoch 1 loss 0.6149 seconds 89
+foundation_fold0 epoch 2 loss 0.5389 seconds 167
+foundation_fold0 epoch 3 loss 0.4992 seconds 235
+foundation_fold0 epoch 4 loss 0.4511 seconds 300
+foundation_fold0 epoch 5 loss 0.3908 seconds 341
+foundation_fold0 epoch 6 loss 0.3583 seconds 376
+foundation_fold1 epoch 1 loss 0.6063 seconds 38
+foundation_fold1 epoch 2 loss 0.5335 seconds 76
+foundation_fold1 epoch 3 loss 0.4857 seconds 112
+foundation_fold1 epoch 4 loss 0.4368 seconds 156
+foundation_fold1 epoch 5 loss 0.3951 seconds 200
+foundation_fold1 epoch 6 loss 0.3436 seconds 245
+foundation_fold2 epoch 1 loss 0.6131 seconds 38
+foundation_fold2 epoch 2 loss 0.5298 seconds 74
+foundation_fold2 epoch 3 loss 0.4775 seconds 110
+foundation_fold2 epoch 4 loss 0.4278 seconds 161
+foundation_fold2 epoch 5 loss 0.3783 seconds 198
+foundation_fold2 epoch 6 loss 0.3319 seconds 241
+RESULT 3 F1 0.7858197932053176 AUC 0.8244981442503896
+RESULT 6 F1 0.7994634473507712 AUC 0.8490523626664954
